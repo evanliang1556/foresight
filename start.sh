@@ -6,7 +6,7 @@ echo ""
 
 # Start backend
 echo "[Backend] Starting FastAPI on http://localhost:8000"
-venv/bin/uvicorn backend.main:app --reload --port 8000 &
+venv/bin/uvicorn backend.main:app --reload --host 0.0.0.0 --port 8000 &
 BACKEND_PID=$!
 
 # Start frontend
