@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react'
-import { CATEGORY_LABELS } from '../utils/constants'
+import { CATEGORY_HINTS } from '../utils/constants'
 import styles from './QuestionCard.module.css'
 
 export default function QuestionCard({ question, category, onSubmit, isLast, stepLabel }) {
@@ -24,13 +24,12 @@ export default function QuestionCard({ question, category, onSubmit, isLast, ste
     setText('')
   }
 
-  const categoryLabel = category ? (CATEGORY_LABELS[category] || category) : null
+  const placeholder = (category && CATEGORY_HINTS[category]) || 'Type your response...'
 
   return (
     <div className={styles.card}>
       <div className={styles.meta}>
         <div className={styles.stepBadge}>{stepLabel}</div>
-        {categoryLabel && <div className={styles.categoryBadge}>{categoryLabel}</div>}
       </div>
 
       <h2 className={styles.question}>{question}</h2>
@@ -41,7 +40,7 @@ export default function QuestionCard({ question, category, onSubmit, isLast, ste
         value={text}
         onChange={(e) => setText(e.target.value)}
         onKeyDown={handleKeyDown}
-        placeholder="Type your response..."
+        placeholder={placeholder}
         rows={5}
       />
 
