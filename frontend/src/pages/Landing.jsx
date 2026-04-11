@@ -36,13 +36,13 @@ export default function Landing() {
           </div>
           <div className={styles.divider} />
           <div className={styles.stat}>
-            <span className={styles.statNum}>5yr</span>
-            <span className={styles.statLabel}>Forecast Window</span>
+            <span className={styles.statNum}>5 Years</span>
+            <span className={styles.statLabel}>Projection Window</span>
           </div>
           <div className={styles.divider} />
           <div className={styles.stat}>
-            <span className={styles.statNum}>AI</span>
-            <span className={styles.statLabel}>+ ML Hybrid</span>
+            <span className={styles.statNum}>5000+</span>
+            <span className={styles.statLabel}>Startup Data</span>
           </div>
         </div>
 
@@ -55,7 +55,7 @@ export default function Landing() {
         </button>
 
         <p className={styles.disclaimer}>
-          20 questions · ~5 minutes · No account required
+          20 questions · 5 minutes · No account required
         </p>
       </main>
     </div>
