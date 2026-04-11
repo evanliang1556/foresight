@@ -15,7 +15,7 @@ export default function Dashboard() {
     <div className={styles.container}>
       <header className={styles.header}>
         <div className={styles.headerLeft}>
-          <span className={styles.logo}>ForeSight</span>
+          <span className={styles.logo}>Foresight</span>
           <span className={styles.headerTag}>Startup Analysis Report</span>
           {gemini_powered && (
             <span className={styles.aiTag}>AI-Powered</span>
