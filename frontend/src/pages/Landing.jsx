@@ -1,8 +1,8 @@
-import useAppStore from '../store/useAppStore'
-import styles from './Landing.module.css'
+import useAppStore from "../store/useAppStore";
+import styles from "./Landing.module.css";
 
 export default function Landing() {
-  const setPhase = useAppStore((s) => s.setPhase)
+  const setPhase = useAppStore((s) => s.setPhase);
 
   return (
     <div className={styles.container}>
@@ -10,22 +10,23 @@ export default function Landing() {
       <div className={styles.glow} />
 
       <header className={styles.header}>
-        <span className={styles.logo}>ForeSight AI</span>
-        <span className={styles.badge}>Beta</span>
+        <span className={styles.logo}>Foresight</span>
       </header>
 
       <main className={styles.main}>
-        <div className={styles.eyebrow}>VC-Grade Startup Due Diligence</div>
+        <div className={styles.eyebrow}>
+          See your startup the way investors do
+        </div>
 
         <h1 className={styles.headline}>
-          Your startup,<br />
+          Your startup,
+          <br />
           <span className={styles.gradient}>analyzed.</span>
         </h1>
 
         <p className={styles.subline}>
-          20 adaptive AI-driven questions. 12 VC scoring dimensions.
-          ML predictions trained on 5,000 real startups. Your investment
-          thesis — written like a partner at a16z.
+          20 adaptive questions. 12 dimensions investors care about. A
+          structured analysis of your startup, idea to execution.
         </p>
 
         <div className={styles.stats}>
@@ -45,7 +46,10 @@ export default function Landing() {
           </div>
         </div>
 
-        <button className={styles.cta} onClick={() => setPhase('questionnaire')}>
+        <button
+          className={styles.cta}
+          onClick={() => setPhase("questionnaire")}
+        >
           Start Analysis
           <span className={styles.arrow}>→</span>
         </button>
@@ -55,5 +59,5 @@ export default function Landing() {
         </p>
       </main>
     </div>
-  )
+  );
 }
