@@ -38,7 +38,7 @@ def main():
     # --- Model 1: funding_probability ---
     y_funding = df["funding_probability"].values
     X_tr, X_te, y_tr, y_te = train_test_split(X, y_funding, test_size=0.2, random_state=RANDOM_SEED)
-    clf_funding = RandomForestRegressor(n_estimators=200, max_depth=14, random_state=RANDOM_SEED, n_jobs=-1)
+    clf_funding = RandomForestRegressor(n_estimators=10, max_depth=5, random_state=RANDOM_SEED, n_jobs=-1)
     clf_funding.fit(X_tr, y_tr)
     preds = clf_funding.predict(X_te)
     print("=== Funding Probability Model ===")
@@ -53,7 +53,7 @@ def main():
     # --- Model 2: failure_risk ---
     y_risk = df["failure_risk"].values
     X_tr, X_te, y_tr, y_te = train_test_split(X, y_risk, test_size=0.2, random_state=RANDOM_SEED)
-    clf_risk = RandomForestRegressor(n_estimators=200, max_depth=14, random_state=RANDOM_SEED, n_jobs=-1)
+    clf_risk = RandomForestRegressor(n_estimators=10, max_depth=5, random_state=RANDOM_SEED, n_jobs=-1)
     clf_risk.fit(X_tr, y_tr)
     preds = clf_risk.predict(X_te)
     print("=== Failure Risk Model (real data) ===")
