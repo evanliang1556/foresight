@@ -13,18 +13,6 @@ export default function Dashboard() {
 
   const { scores, predictions, narrative, letter_grade, gemini_powered, pivots } = result
 
-  const handleExportPDF = () => {
-    const element = document.getElementById('dashboard-content');
-    const opt = {
-      margin:       10,
-      filename:     'startup-pitch-memo.pdf',
-      image:        { type: 'jpeg', quality: 0.98 },
-      html2canvas:  { scale: 2, useCORS: true },
-      jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
-    };
-    window.html2pdf().set(opt).from(element).save();
-  };
-
   return (
     <div className={styles.container}>
       <header className={styles.header}>
@@ -35,13 +23,7 @@ export default function Dashboard() {
             <span className={styles.aiTag}>AI-Powered</span>
           )}
         </div>
-        <div style={{ display: 'flex', gap: '1rem' }}>
-          <button className={styles.restart} onClick={handleExportPDF} style={{ background: 'var(--bg-card-hover)', color: 'var(--text-primary)' }}>
-            <span className="material-symbols-outlined" style={{ fontSize: '1rem', verticalAlign: 'middle', marginRight: '0.25rem' }}>download</span>
-            Pitch Memo
-          </button>
-          <button className={styles.restart} onClick={reset}>Start Over</button>
-        </div>
+        <button className={styles.restart} onClick={reset}>Start Over</button>
       </header>
 
       <main className={styles.main} id="dashboard-content">

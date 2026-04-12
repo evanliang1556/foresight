@@ -17,7 +17,7 @@ CATEGORIES = [
 TOTAL_QUESTIONS = 20
 
 SEED_QUESTIONS = [
-    {"question": "Describe your startup in one sentence — what does it do and for whom?", "category": "problem_clarity"},
+    {"question": "Describe your startup in one sentence. What does it do and for whom?", "category": "problem_clarity"},
     {"question": "What specific problem are you solving, and how do people currently deal with it?", "category": "solution_uniqueness"},
     {"question": "How does your solution work? Walk me through the core product or service.", "category": "technical_feasibility"},
     {"question": "Who is on your team, and what makes you the right people to build this?", "category": "team_strength"},
