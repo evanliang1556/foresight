@@ -28,12 +28,20 @@ class Predictions(BaseModel):
     failure_risk: int
 
 
+class SimilarCompany(BaseModel):
+    name: str
+    one_liner: str
+    status: str
+
+
 class AnalyzeResponse(BaseModel):
     scores: StartupScores
     predictions: Predictions
     narrative: str
     letter_grade: str
     gemini_powered: bool = False
+    similar_companies: List[SimilarCompany] = []
+    pivots: List[str] = []
 
 
 class NextQuestionRequest(BaseModel):

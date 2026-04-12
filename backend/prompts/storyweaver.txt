@@ -14,3 +14,5 @@ RULES:
 - Be specific — cite things the founder said
 - If scores are mediocre across the board, say so directly
 - 80-120 words per paragraph
+
+After exactly three paragraphs and a blank line, output the exact literal text `---PIVOTS---`, followed by a bulleted list of 3 radically specific tactical business pivots aimed at unconditionally solving the founder's two lowest-scoring categories. Format them as simple text bullets (start each line with `- `).

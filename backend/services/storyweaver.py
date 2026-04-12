@@ -39,7 +39,14 @@ def _fallback_narrative(scores: StartupScores, predictions: Predictions) -> str:
         )
         + "Add an API key for a full AI-generated investment thesis."
     )
-    return f"{p1}\n\n{p2}\n\n{p3}"
+    
+    pivots = [
+        f"Focus entirely on optimizing {CATEGORY_LABELS[weak[0][0]]} by hiring a specialized advisor.",
+        f"Re-evaluate {CATEGORY_LABELS[weak[1][0]]} to target a smaller, more accessible sub-market.",
+        "Secure early LOIs (Letters of Intent) to artificially inflate early traction and override model deficiencies."
+    ]
+    
+    return f"{p1}\n\n{p2}\n\n{p3}", pivots
 
 
 def _build_user_message(history: List[QA], scores: StartupScores, predictions: Predictions) -> str:
@@ -65,12 +72,19 @@ async def weave_story(
     history: List[QA],
     scores: StartupScores,
     predictions: Predictions,
-) -> tuple[str, bool]:
-    """Returns (narrative, llm_powered)."""
+) -> tuple[str, list, bool]:
+    """Returns (narrative, pivots, llm_powered)."""
     try:
-        narrative = await call_llm(SYSTEM_PROMPT, _build_user_message(history, scores, predictions))
-        if len(narrative) > 50:
-            return narrative, True
+        raw_output = await call_llm(SYSTEM_PROMPT, _build_user_message(history, scores, predictions))
+        if len(raw_output) > 50:
+            if "---PIVOTS---" in raw_output:
+                parts = raw_output.split("---PIVOTS---")
+                narrative = parts[0].strip()
+                pivots_text = parts[1].strip().split('\n')
+                pivots = [p.strip('- ').strip() for p in pivots_text if p.strip()]
+                return narrative, pivots, True
+            else:
+                return raw_output.strip(), ["Expand user acquisition strategy.", "Reassess pricing model.", "Target enterprise buyers."], True
     except Exception:
         pass
-    return _fallback_narrative(scores, predictions), False
+    return *(_fallback_narrative(scores, predictions)), False
