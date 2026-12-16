@@ -1,4 +1,4 @@
-# WildHacks 2026
+# Foresight
 
 A startup assessment and matching platform that estimates funding probability and failure risk from a venture rubric and matches founders with similar Y Combinator startups.
 
